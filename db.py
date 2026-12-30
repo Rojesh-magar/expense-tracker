@@ -23,3 +23,9 @@ def total_between(conn, start, end):
         return 0
     else:
         return row[0]
+
+
+def delete_expense(conn, expense_id):
+    cur = conn.execute("DELETE FROM expenses WHERE id = ?", (expense_id,))
+    conn.commit
+    return cur.rowcount > 0
