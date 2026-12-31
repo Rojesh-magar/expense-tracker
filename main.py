@@ -16,7 +16,7 @@ while True:
             purpose = input("Add remark: ")
             place = input("Add place: ")
             if (add_expense(conn, amount, date, purpose, place)):
-                print("Expense added succesfully")
+                print("Expense added successfully")
             else:
                 print("Please enter a valid expense amount")
         elif n == 2:
@@ -27,9 +27,20 @@ while True:
                 for item in row:
                     a, b, c, d, e = item
                     print(f"{a}. {c} ${b:.2f} {d} @ {e}")
+        elif n == 3:
+            start = input("Enter start date: ")
+            end = input("Enter end date: ")
+            total = total_between(conn, start, end)
+            print(f"The total between {start} to {end} is ${total:.2f}.")
+        elif n == 4:
+            del_id = int(input("Please enter the id: "))
+            if(delete_expense(conn, del_id)):
+                print("Expense deleted successfully")
+            else:
+                print("Expense delete failed")
         elif n == 5:
             break
         else:
-            print("Building still in progress...")
+            print("Please choose a number from 1 to 5.")
     except ValueError:
         print("Please give a valid input.")
