@@ -1,7 +1,7 @@
 import sqlite3
 
-def connect():
-    conn = sqlite3.connect("expenses.db")
+def connect(filename = "expenses.db"):
+    conn = sqlite3.connect(filename)
     cur = conn.cursor()
     cur.execute("CREATE TABLE IF NOT EXISTS expenses (id INTEGER PRIMARY KEY, amount REAL, date TEXT, purpose TEXT, place TEXT)")
     return conn
